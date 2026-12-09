@@ -9,9 +9,9 @@
 ## Why it matters
 
 Before a dataset can be modeled, someone has to find its missing values, duplicate rows and odd columns,
-then try model after model to see which fits. Done by hand in a notebook, that is hours of repeated code
+then try model after model to see which fits. Done by hand in a notebook, that means repeating the same code
 for every new file. AutoLearn does both steps from one screen: upload a file, read the report, pick a
-target and a task, and get a ranked table of models plus a file you can keep.
+task (and a target column for regression or classification), and get a ranked table of models plus a file you can keep.
 
 ## What you can do with it
 
@@ -83,7 +83,8 @@ interface. Open work is tracked in [issues](https://github.com/espin086/AutoLear
 
 ### Install options
 
-AutoLearn uses [uv](https://docs.astral.sh/uv/) and Python 3.11 (`requires-python` is `>=3.9,<3.13`).
+AutoLearn uses [uv](https://docs.astral.sh/uv/). The repo pins Python 3.11 in `.python-version`;
+`requires-python` allows 3.9 to 3.12.
 The full steps, including installing uv on macOS, Linux and Windows, are in [INSTALLATION](INSTALLATION.md).
 
 ```bash
@@ -120,21 +121,21 @@ Upload a CSV file with the Upload page. The Iris dataset works as a first try.
 
 ![Upload Data](images/demo_upload_data.png)
 
-### Data profiling
+#### Data profiling
 
-#### Data Overview
+##### Data Overview
 
 The app provides an overview of the loaded dataset, including the number of rows, columns, and data types.
 
 ![Data Overview](images/demo_profile_overview.png)
 
-#### Data Alerts
+##### Data Alerts
 
-The app identifies potential issues in the dataset, such as missing values, high cardinality, and data type inconsistencies.
+The app identifies potential issues in the dataset, such as missing values, high cardinality, and duplicate rows.
 
 ![Data Alerts](images/demo_profile_alerts.png)
 
-#### Rich Column Level Statistics & Visuals
+##### Rich Column Level Statistics & Visuals
 
 The app generates various statistics and visualizations for each column in the dataset, including histograms, tables, and descriptive statistics.
 
@@ -144,7 +145,7 @@ The app generates various statistics and visualizations for each column in the d
 
 ![Variable Statistics](images/demo_variable_statistics.png)
 
-#### Identify Correlations Between Variables
+##### Identify Correlations Between Variables
 
 The app identifies correlations between variables and visualizes them using interaction plots and heatmaps.
 
@@ -152,29 +153,29 @@ The app identifies correlations between variables and visualizes them using inte
 
 ![Heatmap](images/demo_heatmap.png)
 
-#### Visualize Missing Values
+##### Visualize Missing Values
 
 The app provides a visualization of missing values in the dataset.
 
 ![Missing Values](images/demo_missing_values.png)
 
-#### View Data Samples
+##### View Data Samples
 
 The app allows you to view a sample of the loaded dataset.
 
 ![Sample Data](images/demo_sample_data.png)
 
-#### Find Duplicate Rows
+##### Find Duplicate Rows
 
 The app identifies and displays duplicate rows in the dataset.
 
 ![Duplicates](images/demo_duplicates.png)
 
-### Automated machine learning
+#### Automated machine learning
 
-#### Automated ML Experiment Settings
+##### Automated ML Experiment Settings
 
-The app provides settings for running an automated machine learning experiment, including target variable selection, feature engineering, and model selection.
+The app provides settings for running an automated machine learning experiment, where you pick a target column (regression and classification) and an analysis type, then run.
 
 * **Regression**
 
@@ -188,7 +189,7 @@ The app provides settings for running an automated machine learning experiment, 
 
 ![Clustering Model Experiment](images/demo_clustering_model_experiment.png)
 
-#### Model Leaderboard
+##### Model Leaderboard
 
 The app displays a leaderboard of trained machine learning models, ranked by their performance metrics.
 
@@ -204,13 +205,13 @@ The app displays a leaderboard of trained machine learning models, ranked by the
 
 ![Clustering Model Leaderboard](images/demo_clustering_model_leaderboard.png)
 
-#### Download Best Model
+##### Download Best Model
 
 The app allows you to download the best-performing machine learning model for further use.
 
 ![Download Model](images/demo_download_model.png)
 
-#### Model Inference
+##### Model Inference
 
 The app provides settings for obtaining predictions from the best model saved.
 
